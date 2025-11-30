@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Fruit Chat by Jim Boy - Online Ordering</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Supabase JS (v2) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <header class="topbar">
+      <h1 class="brand">Fruit Chat — Jim Boy</h1>
+      <nav id="nav-right">
+        <span id="user-greet" class="muted">Not logged in</span>
+        <button id="btn-logout" class="btn hidden">Logout</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Auth -->
+      <section id="auth-section" class="card">
+        <h2>Login / Register</h2>
+        <div class="auth-grid">
+          <div>
+            <h3>Login</h3>
+            <input id="login-email" placeholder="Email" />
+            <input id="login-password" type="password" placeholder="Password" />
+            <button id="btn-login" class="btn">Login</button>
+          </div>
+          <div>
+            <h3>Register</h3>
+            <input id="signup-name" placeholder="Full name" />
+            <input id="signup-email" placeholder="Email" />
+            <input id="signup-password" type="password" placeholder="Password" />
+            <button id="btn-signup" class="btn">Create Account</button>
+          </div>
+        </div>
+        <p class="muted">Owner/Admin should mark their account as admin in Supabase `profiles` table (is_admin=true) or run the provided SQL to create admin.</p>
+      </section>
+
+      <!-- Customer view -->
+      <section id="shop-section" class="hidden">
+        <div class="layout">
+          <div class="left-col">
+            <div class="card">
+              <h2>Menu</h2>
+              <div id="products-list" class="products-grid"></div>
+            </div>
+
+            <div class="card">
+              <h2>Order Tracking</h2>
+              <div id="order-tracking" class="muted">No active order selected.</div>
+            </div>
+          </div>
+
+          <aside class="right-col">
+            <div class="card">
+              <h3>Cart</h3>
+              <div id="cart-items"></div>
+              <div class="cart-total">Total: <span id="cart-total">0</span> PKR</div>
+              <button id="btn-checkout" class="btn primary" disabled>Checkout</button>
+            </div>
+
+            <div id="checkout-card" class="card hidden">
+              <h3>Checkout</h3>
+              <label>Delivery Address</label>
+              <textarea id="checkout-address" rows="3" placeholder="House #, Street, Nearby, City"></textarea>
+              <label>Payment Method</label>
+              <select id="payment-method">
+                <option value="cod">Cash on Delivery (COD)</option>
+              </select>
+              <div class="mt-10">
+                <button id="btn-place-order" class="btn primary">Place Order</button>
+                <button id="btn-cancel-checkout" class="btn">Cancel</button>
+              </div>
+              <div id="checkout-msg" class="muted"></div>
+            </div>
+
+            <div id="admin-card" class="card hidden">
+              <h3>Admin Dashboard</h3>
+              <div id="orders-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <small>Built for class project — Fruit Chat by Jim Boy. Price default: 100 PKR each (from DB).</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

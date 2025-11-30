@@ -1,0 +1,57 @@
+/* Simple modern UI — copy into styles.css */
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#ff8a00;
+  --accent-2:#00c2a8;
+  --surface:#0b1220;
+  --text:#e6eef6;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--text);background:linear-gradient(180deg,#071226 0%, #021018 100%);}
+
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.brand{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:13px}
+
+.container{max-width:1100px;margin:28px auto;padding:0 18px;}
+.card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:12px;box-shadow: 0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);}
+
+.auth-grid{display:flex;gap:24px}
+.auth-grid input, textarea, select{display:block;width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:var(--text)}
+
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#ffb36b);color:#051016;border:none}
+.btn.hidden{display:none}
+
+.layout{display:flex;gap:20px}
+.left-col{flex:1}
+.right-col{width:360px;display:flex;flex-direction:column;gap:20px}
+
+.products-grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.product-card{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+.product-card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.qty-control{display:flex;align-items:center;gap:8px}
+.qty-control button{width:32px;height:32px;border-radius:8px}
+
+.cart-total{margin-top:10px;font-weight:700}
+#cart-items .cart-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+.order-row{display:flex;justify-content:space-between;align-items:center}
+
+.hidden{display:none}
+
+.footer{max-width:1100px;margin:18px auto;color:var(--muted);text-align:center;padding:0 18px}
+
+.top-actions{display:flex;gap:8px;align-items:center}
+.orders-list .order-card{padding:10px;border-radius:8px;margin-bottom:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+.status-badge{padding:6px 8px;border-radius:999px;font-size:12px}
+.status-received{background:rgba(255,255,255,0.02)}
+.status-preparing{background:rgba(255,138,0,0.12)}
+.status-out{background:rgba(0,194,168,0.12)}
+.status-delivered{background:rgba(0,255,150,0.06)}
